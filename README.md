@@ -8,7 +8,7 @@ The site is independent of the Sonara application. It needs no database or other
 
 ## Status
 
-This is website Phase 1: brand system, homepage, features directory, about page, navigation, GitHub integration, SEO, Docker and CI. Sonara itself has no release yet, and the site says so: every feature carries its real status, and install commands stay hidden until published images exist.
+This is website Phase 1: brand system, homepage, features directory, about page, navigation, GitHub integration, SEO, Docker and CI. Sonara 1.0 is out (1.0.0 on 28 November 2026), so the site shows the install steps, the release timeline and a link to the public demo at [demo.opensonara.com](https://demo.opensonara.com). Every feature still carries its real status: what shipped is "Available", and the roadmap's "After 1.0" items are "Planned".
 
 ## Development
 
@@ -37,8 +37,8 @@ Almost everything that changes over time lives in `config/`:
 
 | File | Controls |
 |------|----------|
-| `config/site.ts` | Name, tagline, domain, GitHub organization and repositories, license |
-| `config/release-status.ts` | Release stage, latest release, whether images are published and install steps verified, roadmap phases |
+| `config/site.ts` | Name, tagline, domain, demo server, documentation repository, GitHub organization and repositories, license |
+| `config/release-status.ts` | Release stage, the release timeline, whether images are published and install steps verified, the roadmap phases and what comes next |
 | `config/features.ts` | Every feature and feature name, with its status |
 | `config/navigation.ts` | Which pages are live, the primary navigation and footer links |
 | `config/platforms.ts` | Deployment platforms and their support level |
@@ -46,7 +46,7 @@ Almost everything that changes over time lives in `config/`:
 | `config/ecosystem.ts` | Planned Open Sonara repositories |
 | `config/socials.ts` | Community destinations (set to `null` when they do not exist) |
 
-When Sonara ships its first release, update `config/release-status.ts` and the feature statuses; the install section unlocks once `containerImagesPublished` and `installVerified` are both true. Unit tests in `tests/unit/config.test.ts` guard against marking features available before a release exists and against linking to pages that are switched off.
+When Sonara ships a release, add it to the top of `releases` in `config/release-status.ts` and move what it delivers to "available" (with `since`) in `config/features.ts`. The homepage also reads the latest release from the GitHub API, so a new tag shows in the hero before the config is updated. The install section shows only while `containerImagesPublished` and `installVerified` are both true. Unit tests in `tests/unit/config.test.ts` guard against marking features available without a matching release and against linking to pages that are switched off.
 
 ## Deployment
 
