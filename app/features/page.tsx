@@ -2,23 +2,24 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 
 import { Container } from "@/components/ui/section";
-import { StatusBadge, StatusLegend } from "@/components/ui/status-badge";
-import { brands, featureCategories, type Feature } from "@/config/features";
+import { StatusBadge, StatusLegend, toneFor, type Tone } from "@/components/ui/status-badge";
+import { allFeatures, brands, featureCategories, type Feature } from "@/config/features";
 import { integrations } from "@/config/integrations";
-import { releaseStatus } from "@/config/release-status";
+import { latestRelease, releaseStatus } from "@/config/release-status";
+import { site } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = pageMetadata({
   title: "Features",
   description:
-    "Every Sonara feature with its real development status: streaming, playlist migration, automatic organization, metadata enrichment, discovery, smart playlists and more.",
+    "Every Sonara feature with its real status: streaming, playlist migration, the Sonara Inbox, metadata enrichment, discovery, smart playlists, themes, modules and more.",
   path: "/features",
 });
 
-function phaseText(f: { phase: number | null }) {
-  return f.phase ? `Roadmap phase ${f.phase}` : "Not yet scheduled";
-}
+const tonesInUse: Tone[] = [
+  ...new Set([...allFeatures(), ...brands, ...integrations].map((x) => toneFor(x.status, x.progress))),
+];
 
 function FeatureRow({ f }: { f: Feature }) {
   return (
@@ -30,7 +31,7 @@ function FeatureRow({ f }: { f: Feature }) {
       </div>
       <div className="flex items-center gap-3 sm:flex-col sm:items-end sm:gap-1.5">
         <StatusBadge status={f.status} progress={f.progress} />
-        <span className="text-[0.8125rem] text-ink-3">{phaseText(f)}</span>
+        {f.since && <span className="text-[0.8125rem] text-ink-3">Since {f.since}</span>}
       </div>
     </li>
   );
@@ -43,16 +44,20 @@ export default function FeaturesPage() {
         <div className="bloom pointer-events-none absolute inset-x-0 top-0 h-[32rem]" aria-hidden="true" />
         <Container className="relative pt-16 pb-14 sm:pt-20">
           <h1 className="max-w-4xl text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.035em] text-ink sm:text-6xl">
-            Everything Sonara does, and how far along it is.
+            Everything Sonara does, and what comes next.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-2 sm:text-xl sm:leading-relaxed">
-            Sonara has no release yet, so nothing here is available to install. Each feature shows whether it is built on the main branch, partly built, or planned, according to the{" "}
+            Everything marked available is in Sonara {latestRelease()?.version ?? "today"}, and you can try it in the{" "}
+            <a href={site.demo.url} rel="noopener" className="text-lav-bright underline">
+              live demo
+            </a>
+            . Planned items come from the roadmap and have no dates. Statuses follow the{" "}
             <a href={releaseStatus.sources.progress} rel="noopener" className="text-lav-bright underline">
               progress tracker
             </a>{" "}
             (checked {formatDate(releaseStatus.asOf)}).
           </p>
-          <StatusLegend className="mt-10 max-w-4xl" />
+          <StatusLegend className="mt-10 max-w-4xl" tones={tonesInUse} />
         </Container>
       </section>
 

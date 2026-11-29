@@ -6,6 +6,7 @@ import localFont from "next/font/local";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { getStartedLink, githubLink, primaryNav } from "@/config/navigation";
+import { latestRelease } from "@/config/release-status";
 import { site } from "@/config/site";
 import { getProjectData } from "@/lib/github";
 import { cn } from "@/lib/utils";
@@ -58,6 +59,7 @@ const jsonLd = {
       "@type": "SoftwareApplication",
       name: site.name,
       applicationCategory: "MultimediaApplication",
+      ...(latestRelease() ? { softwareVersion: latestRelease()!.version } : {}),
       operatingSystem: "Linux, Docker",
       description: site.seo.description,
       license: `https://spdx.org/licenses/${site.license.core.spdx}.html`,

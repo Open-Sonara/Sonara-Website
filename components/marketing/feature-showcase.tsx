@@ -42,7 +42,7 @@ const rows: Row[] = [
   {
     id: "playlists",
     title: "Bring your playlists with you",
-    body: "Import playlist metadata from Spotify, YouTube, CSV, JSON, M3U and plain text. A matching engine finds each track in your library and tells you why it matched.",
+    body: "Import playlists from Spotify, TIDAL, Deezer, Apple Music, YouTube, CSV, M3U and more. A matching engine finds each track in your library and tells you why it matched.",
     points: [
       "Knows a live recording from the studio one, and a remix from the original",
       "Review anything uncertain before the playlist is created",
@@ -55,28 +55,28 @@ const rows: Row[] = [
   {
     id: "inbox",
     title: "Let Sonara organize your music",
-    body: "Sonara Inbox will take whatever lands in an incoming folder and turn it into a properly tagged, properly filed recording. Most of the steps already exist. Step through them here.",
+    body: "Sonara Inbox watches an incoming folder and turns whatever lands there into a properly tagged, properly filed recording. Step through it here.",
     points: [],
     brand: "inbox",
     visual: <InboxDemo />,
-    caption: "Interactive demonstration with an illustrative file. Each step shows whether it is built yet.",
+    caption: "Interactive demonstration with an illustrative file.",
   },
   {
     id: "discover",
     title: "Discover something new",
-    body: "Sonara Discover is planned to look beyond your collection: recommendations with a reason, a note on whether you already own them, and a wishlist for later.",
+    body: "Sonara Discover looks beyond your collection, with suggestions from Deezer, Last.fm and modules. Each one comes with a reason and a source, and the wishlist fills itself in when the music arrives.",
     points: [],
     brand: "discover",
     visual: <DiscoveryDemo />,
-    caption: "Illustrative recommendations. Today's mixes and radio are computed only from music already in your library.",
+    caption: "Illustrative recommendations with fictional artists.",
   },
   {
     id: "versions",
     title: "Every version deserves a place",
     body: "Originals, covers, remixes, nightcore edits and acoustic takes are not duplicates. Each recording keeps its own identity while staying connected to the song they share.",
     points: [
-      "The matching engine already tells live, remix, cover, acoustic, sped-up and slowed versions apart",
-      "Linking them to one song in the library is planned",
+      "More than 30 version types, detected from titles, tags and MusicBrainz",
+      "Other versions on every song page, and version preferences for search, mixes and radio",
     ],
     feature: "recording-relationships",
     visual: <VersionsDemo />,
@@ -85,16 +85,16 @@ const rows: Row[] = [
   {
     id: "personalize",
     title: "Make it yours",
-    body: "Build smart playlists from rules that refresh themselves, keep custom playlists in folders, and choose the accent color the app is drawn in.",
-    points: ["Rules over genre, mood, plays, ratings, tags and more, nested with all/any", "Dark and light themes with your own accent"],
+    body: "Build smart playlists from rules that refresh themselves, install a theme, or change how any part of the interface looks.",
+    points: ["Rules over genre, mood, plays, ratings, tags and more, nested with all/any", "Themes for colors, fonts and backgrounds, always checked for contrast"],
     feature: "smart-playlists",
     visual: <PersonalizeDemo />,
-    caption: "Try the accent colors. Smart playlist rules are built on the server; the visual rule builder is not yet.",
+    caption: "Try the accent colors. The playlist and its rules are illustrative.",
   },
   {
     id: "rewind",
     title: "Your year in music",
-    body: "Sonara Rewind is planned as a yearly look back at your listening, with statistics and quizzes made from your own history, and shareable cards that reveal nothing about your server.",
+    body: "Sonara Rewind looks back at a week, a year or all of your listening, with statistics, quizzes made from your own history, and share cards that reveal nothing about your server.",
     points: [],
     brand: "rewind",
     visual: <RewindDemo />,
@@ -103,11 +103,11 @@ const rows: Row[] = [
   {
     id: "extensions",
     title: "Built to be extended",
-    body: "Sonara Extensions is the plan for independently developed modules: new metadata sources, notification targets, themes and more, installed by choice and never run by this website.",
+    body: "Modules add music services, recognition, pages, panels and sandboxed components. Themes and templates share looks and layouts. All of it comes from one signed registry, and nothing installs until an administrator chooses it.",
     points: [],
     brand: "extensions",
     visual: <ExtensionsDemo />,
-    caption: "The module system is planned; no modules exist yet.",
+    caption: "What modules can add, with the official ones that exist today.",
   },
 ];
 
@@ -124,7 +124,7 @@ export function FeatureShowcase() {
         <SectionHeading
           id="showcase-title"
           title="Everything your collection needs, in one place."
-          lead="Each part below says plainly whether it is built yet. Built means implemented and tested on the main branch; nothing ships until the first release."
+          lead="Everything below is in Sonara 1.0. The previews on this page are illustrations; the live demo is the real app."
         />
         <div className="mt-20 space-y-24 sm:space-y-32">
           {before.map((row, i) => (

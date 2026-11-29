@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { SonaraWordmark } from "@/components/brand/sonara-mark";
 import { GitHubIcon } from "@/components/ui/icons";
 import { ButtonLink } from "@/components/ui/button";
-import type { NavLink } from "@/config/navigation";
+import { externalSiteName, type NavLink } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -24,7 +24,7 @@ function NavAnchor({ link, className, onNavigate }: { link: NavLink; className?:
       <a href={link.href} rel="noopener" className={className} onClick={onNavigate}>
         {link.label}
         <ArrowUpRight className="size-3.5 opacity-60" aria-hidden="true" />
-        <span className="sr-only"> (opens on GitHub)</span>
+        <span className="sr-only"> (opens {externalSiteName(link.href) === "GitHub" ? "on GitHub" : externalSiteName(link.href)})</span>
       </a>
     );
   }

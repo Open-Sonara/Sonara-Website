@@ -7,9 +7,9 @@ import { cn } from "@/lib/utils";
  * own drawn mark so it reads without relying on color.
  */
 
-type Tone = "available" | "built" | "progress" | "planned" | "preview" | "experimental";
+export type Tone = "available" | "built" | "progress" | "planned" | "preview" | "experimental";
 
-function toneFor(status: FeatureStatus, progress?: FeatureProgress): Tone {
+export function toneFor(status: FeatureStatus, progress?: FeatureProgress): Tone {
   if (status === "in-development") return progress === "built" ? "built" : "progress";
   return status;
 }
@@ -90,13 +90,18 @@ export function StatusBadge({
   );
 }
 
-/** Legend explaining the status marks; shown wherever statuses are listed. */
-export function StatusLegend({ className }: { className?: string }) {
-  const items: Array<{ status: FeatureStatus; progress?: FeatureProgress; text: string }> = [
-    { status: "in-development", progress: "built", text: "Implemented and tested on the main branch, waiting for the first release." },
-    { status: "in-development", progress: "partial", text: "Part of it is built, usually the server side." },
-    { status: "planned", text: "Intended, not started." },
-  ];
+const legend: Array<{ status: FeatureStatus; progress?: FeatureProgress; text: string }> = [
+  { status: "available", text: "In a published release. Install it, or try it in the demo." },
+  { status: "preview", text: "In a published pre-release. It may still change." },
+  { status: "in-development", progress: "built", text: "Implemented and tested on the main branch, waiting for the next release." },
+  { status: "in-development", progress: "partial", text: "Part of it is built, usually the server side." },
+  { status: "experimental", text: "Behind a setting, and may be removed." },
+  { status: "planned", text: "Intended, not started, no date yet." },
+];
+
+/** Legend explaining the status marks; shown wherever statuses are listed. Pass the tones in use to show only those. */
+export function StatusLegend({ className, tones }: { className?: string; tones?: Tone[] }) {
+  const items = tones ? legend.filter((i) => tones.includes(toneFor(i.status, i.progress))) : legend;
   return (
     <dl className={cn("grid gap-3 text-sm text-ink-2 sm:grid-cols-3", className)}>
       {items.map((i) => (

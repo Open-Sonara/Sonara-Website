@@ -1,6 +1,7 @@
 import "server-only";
 
 import snapshot from "@/data/github-snapshot.json";
+import { latestRelease, releaseStatus } from "@/config/release-status";
 import { site } from "@/config/site";
 
 /**
@@ -137,4 +138,26 @@ export async function getProjectData(): Promise<ProjectData> {
     source: "live",
     fetchedAt: new Date().toISOString(),
   };
+}
+
+export interface CurrentRelease {
+  version: string;
+  /** ISO date; the changelog's date when the version is in config/release-status.ts. */
+  date: string | null;
+  url: string;
+}
+
+/**
+ * The newest stable release. GitHub's answer wins, so a new tag shows up
+ * before config/release-status.ts is updated; config is the fallback.
+ */
+export function currentRelease(project: ProjectData): CurrentRelease | null {
+  const live = project.latestRelease;
+  if (live && !live.prerelease) {
+    const version = live.tag.replace(/^v/, "");
+    const known = releaseStatus.releases.find((r) => r.version === version);
+    return { version, date: known?.date ?? live.publishedAt, url: live.url };
+  }
+  const configured = latestRelease();
+  return configured ? { version: configured.version, date: configured.date, url: site.github.release(configured.version) } : null;
 }

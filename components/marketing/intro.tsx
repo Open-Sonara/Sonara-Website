@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-import { StatusMark } from "@/components/ui/status-badge";
+import { StatusMark, toneFor, type Tone } from "@/components/ui/status-badge";
 import { Container, SectionHeading } from "@/components/ui/section";
 import { getFeature, statusLabel } from "@/config/features";
 
@@ -10,7 +10,7 @@ const combines: Array<{ id: string; label: string }> = [
   { id: "streaming", label: "Personal streaming" },
   { id: "playlist-migration", label: "Playlist migration" },
   { id: "file-organization", label: "Automatic organization" },
-  { id: "mixes", label: "Music discovery" },
+  { id: "external-recommendations", label: "Music discovery" },
   { id: "recognition", label: "Audio recognition" },
   { id: "enrichment", label: "Metadata enrichment" },
   { id: "music-videos", label: "Music videos" },
@@ -40,11 +40,16 @@ const reasons = [
   },
 ];
 
-function toneFor(id: string) {
-  const f = getFeature(id);
-  if (f.status === "in-development") return f.progress === "built" ? "built" : "progress";
-  return f.status === "planned" ? "planned" : "built";
-}
+const keyText: Record<Tone, string> = {
+  available: "Available",
+  preview: "Preview",
+  built: "Built, unreleased",
+  progress: "In development",
+  experimental: "Experimental",
+  planned: "Planned",
+};
+
+const chipTones = [...new Set(combines.map((c) => toneFor(getFeature(c.id).status, getFeature(c.id).progress)))];
 
 export function Intro() {
   return (
@@ -60,7 +65,7 @@ export function Intro() {
           <ul className="mt-3 flex flex-wrap gap-2">
             {combines.map((c) => {
               const f = getFeature(c.id);
-              const tone = toneFor(c.id);
+              const tone = toneFor(f.status, f.progress);
               return (
                 <li
                   key={c.id}
@@ -75,19 +80,17 @@ export function Intro() {
               );
             })}
           </ul>
-          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[0.8125rem] text-ink-2" aria-label="Status key">
-            <li className="inline-flex items-center gap-1.5">
-              <StatusMark tone="built" className="size-2.5 text-lav-bright" /> Built, unreleased
-            </li>
-            <li className="inline-flex items-center gap-1.5">
-              <StatusMark tone="progress" className="size-2.5 text-lav-bright" /> In development
-            </li>
-            <li className="inline-flex items-center gap-1.5">
-              <StatusMark tone="planned" className="size-2.5 text-ink-3" /> Planned
-            </li>
-          </ul>
+          {chipTones.length > 1 && (
+            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[0.8125rem] text-ink-2" aria-label="Status key">
+              {chipTones.map((t) => (
+                <li key={t} className="inline-flex items-center gap-1.5">
+                  <StatusMark tone={t} className={t === "planned" ? "size-2.5 text-ink-3" : "size-2.5 text-lav-bright"} /> {keyText[t]}
+                </li>
+              ))}
+            </ul>
+          )}
           <Link href="/features" className="mt-5 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-lav-bright hover:underline">
-            Status of every feature
+            Every feature, with its status
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>

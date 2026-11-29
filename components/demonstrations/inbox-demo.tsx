@@ -4,16 +4,12 @@ import { AudioWaveform, Fingerprint, FolderCheck, FolderInput, RotateCcw, ScanSe
 import { Fragment, useState } from "react";
 
 import { CoverArt } from "@/components/demonstrations/cover-art";
-import { StatusMark } from "@/components/ui/status-badge";
 import { cn } from "@/lib/utils";
-
-type Tone = "built" | "planned";
 
 interface Step {
   id: string;
   label: string;
   icon: typeof Fingerprint;
-  tone: Tone;
   detail: string;
 }
 
@@ -22,43 +18,37 @@ const steps: Step[] = [
     id: "incoming",
     label: "Incoming folder",
     icon: FolderInput,
-    tone: "planned",
-    detail: "A new file lands with a meaningless name and empty tags. Watching an incoming folder is planned.",
+    detail: "A new file lands with a meaningless name and empty tags. Sonara waits until it has finished copying.",
   },
   {
     id: "fingerprint",
     label: "Fingerprint",
     icon: Fingerprint,
-    tone: "built",
     detail: "Chromaprint computes an acoustic fingerprint from the audio itself, so the file name and tags don't matter.",
   },
   {
     id: "recognition",
     label: "Recognize",
     icon: ScanSearch,
-    tone: "planned",
-    detail: "The fingerprint identifies the recording. Looking it up (for example with AcoustID) is planned.",
+    detail: "AcoustID and MusicBrainz identify the recording from its fingerprint, and duplicates of music you already have are caught.",
   },
   {
     id: "enrichment",
     label: "Enrich",
     icon: Sparkles,
-    tone: "built",
     detail: "MusicBrainz and Cover Art Archive fill in the artist, album, track number and artwork.",
   },
   {
     id: "classification",
     label: "Classify",
     icon: Tags,
-    tone: "built",
     detail: "Genres and moods are assigned with a confidence score. Uncertain ones wait for your review.",
   },
   {
     id: "filed",
     label: "File",
     icon: FolderCheck,
-    tone: "built",
-    detail: "The file is renamed and moved into your library using your naming template.",
+    detail: "Your routing rules pick the library, and your folder template names the file. Every move is journaled, so it can be undone.",
   },
 ];
 
@@ -114,7 +104,7 @@ export function InboxDemo() {
               type="button"
               onClick={() => setStep(i)}
               aria-current={i === step ? "step" : undefined}
-              aria-label={`Step ${i + 1}: ${s.label}${s.tone === "planned" ? " (planned)" : ""}`}
+              aria-label={`Step ${i + 1}: ${s.label}`}
               className={cn(
                 "grid size-11 place-items-center rounded-full border transition-colors duration-300 sm:size-14",
                 i < step && "border-lav/40 bg-raised text-lav-bright",
@@ -132,15 +122,6 @@ export function InboxDemo() {
             >
               {s.label}
             </span>
-            <span
-              className={cn(
-                "mt-1 hidden items-center gap-1 text-xs sm:inline-flex",
-                s.tone === "planned" ? "text-ink-3" : "text-lav-bright",
-              )}
-            >
-              <StatusMark tone={s.tone} className="size-2.5" />
-              {s.tone === "planned" ? "Planned" : "Built"}
-            </span>
           </li>
         ))}
       </ol>
@@ -150,18 +131,7 @@ export function InboxDemo() {
           <p className="tabular text-sm text-ink-3">
             Step {step + 1} of {steps.length}
           </p>
-          <p className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-display text-2xl font-semibold tracking-[-0.02em] text-ink">
-            {current.label}
-            <span
-              className={cn(
-                "inline-flex items-center gap-1.5 font-sans text-sm font-medium tracking-normal",
-                current.tone === "planned" ? "text-ink-2" : "text-lav-bright",
-              )}
-            >
-              <StatusMark tone={current.tone} />
-              {current.tone === "planned" ? "Planned" : "Built, unreleased"}
-            </span>
-          </p>
+          <p className="mt-1 font-display text-2xl font-semibold tracking-[-0.02em] text-ink">{current.label}</p>
           <p className="mt-2 text-[1.0625rem] leading-relaxed text-ink-2">{current.detail}</p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">

@@ -1,8 +1,7 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { SonaraMark } from "@/components/brand/sonara-mark";
 import { ButtonLink } from "@/components/ui/button";
-import { GitHubIcon } from "@/components/ui/icons";
 import { Container } from "@/components/ui/section";
 import { getStartedLink } from "@/config/navigation";
 import { site } from "@/config/site";
@@ -27,12 +26,13 @@ export function FinalCta() {
             Get started
             <ArrowRight className="size-4 transition-transform group-hover/button:translate-x-0.5" aria-hidden="true" />
           </ButtonLink>
-          <ButtonLink href={site.github.coreRepoUrl} external variant="secondary" size="lg">
-            <GitHubIcon className="size-[1.1rem]" />
-            Explore GitHub
+          <ButtonLink href={site.demo.url} external variant="secondary" size="lg">
+            Try the demo
+            <ArrowUpRight className="size-4 text-ink-3" aria-hidden="true" />
           </ButtonLink>
-          <ButtonLink href={site.github.coreTree("docs")} external variant="secondary" size="lg">
+          <ButtonLink href={site.docs.url} external variant="secondary" size="lg">
             Read the documentation
+            <ArrowUpRight className="size-4 text-ink-3" aria-hidden="true" />
           </ButtonLink>
         </div>
       </Container>

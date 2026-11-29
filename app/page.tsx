@@ -4,14 +4,14 @@ import { Hero } from "@/components/marketing/hero";
 import { Intro } from "@/components/marketing/intro";
 import { OpenSource } from "@/components/marketing/open-source";
 import { SelfHosting } from "@/components/marketing/self-hosting";
-import { getProjectData } from "@/lib/github";
+import { currentRelease, getProjectData } from "@/lib/github";
 
 export default async function HomePage() {
   const project = await getProjectData();
 
   return (
     <>
-      <Hero />
+      <Hero release={currentRelease(project)} />
       <Intro />
       <FeatureShowcase />
       <SelfHosting />

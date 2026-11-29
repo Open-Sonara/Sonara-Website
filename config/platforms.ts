@@ -1,7 +1,10 @@
 /**
- * Deployment platforms and how far each is supported. "documented" means the
- * core install guide has instructions for it; nothing is "tested" until
- * published images have been run on that platform.
+ * Deployment platforms and how far each is supported.
+ *
+ *   tested      the reference deployment, run end to end on published images
+ *   documented  Sonara-NAS has ready-made files and step-by-step instructions
+ *   planned     intended, not written yet
+ *   not-yet     no instructions; the Compose file may still work
  */
 
 import { site } from "./site";
@@ -18,56 +21,28 @@ export interface Platform {
   maintainedBy?: "official" | "community";
 }
 
-const installGuide = site.github.coreFile("docs/INSTALLATION.md");
+const installGuide = site.docs.file("INSTALLATION.md");
+const nas = (folder: string) => `${site.github.repoUrl("Sonara-NAS")}/tree/main/${folder}`;
 
 export const platforms: Platform[] = [
   {
     id: "docker-compose",
-    name: "Docker Compose",
-    support: "documented",
+    name: "Docker Compose on Linux",
+    support: "tested",
     method: "docker compose up -d with the provided compose file",
     docs: installGuide,
     maintainedBy: "official",
   },
+  { id: "unraid", name: "Unraid", support: "documented", method: "Docker Compose Manager plugin", docs: nas("unraid"), maintainedBy: "official" },
+  { id: "synology", name: "Synology DSM 7.2+", support: "documented", method: "Container Manager project", docs: nas("synology"), maintainedBy: "official" },
+  { id: "truenas", name: "TrueNAS SCALE 24.10+", support: "documented", method: "Apps, Install via YAML", docs: nas("truenas"), maintainedBy: "official" },
+  { id: "portainer", name: "Portainer", support: "documented", method: "Stack from the Sonara-NAS repository", docs: nas("portainer"), maintainedBy: "official" },
   {
-    id: "linux",
-    name: "Linux",
+    id: "raspberry-pi",
+    name: "Raspberry Pi and ARM boards",
     support: "documented",
-    method: "Docker Engine 24+ with the Compose plugin",
-    docs: installGuide,
-    maintainedBy: "official",
-  },
-  {
-    id: "unraid",
-    name: "Unraid",
-    support: "documented",
-    method: "Compose Manager plugin with the provided compose file",
-    note: "A native Unraid template is planned for Phase 10.",
-    docs: installGuide,
-    maintainedBy: "official",
-  },
-  {
-    id: "truenas",
-    name: "TrueNAS SCALE",
-    support: "documented",
-    method: "Custom app from YAML (Compose)",
-    docs: installGuide,
-    maintainedBy: "official",
-  },
-  {
-    id: "synology",
-    name: "Synology",
-    support: "documented",
-    method: "Container Manager project from the compose file",
-    docs: installGuide,
-    maintainedBy: "official",
-  },
-  {
-    id: "portainer",
-    name: "Portainer",
-    support: "documented",
-    method: "Stack from the compose file",
-    docs: installGuide,
+    method: "Docker Compose, tuned for small CPUs",
+    docs: nas("raspberry-pi"),
     maintainedBy: "official",
   },
   { id: "qnap", name: "QNAP", support: "not-yet", method: "Container Station (not documented yet)" },
@@ -79,7 +54,7 @@ export function supportLabel(s: PlatformSupport): string {
     case "tested":
       return "Tested";
     case "documented":
-      return "Guide written, untested";
+      return "Ready-made files";
     case "planned":
       return "Planned";
     case "not-yet":

@@ -1,5 +1,4 @@
-import { ArrowRight, Check } from "lucide-react";
-import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 
 import { AppPreview } from "@/components/demonstrations/app-preview";
 import { AppPreviewMobile } from "@/components/demonstrations/app-preview-mobile";
@@ -9,14 +8,13 @@ import { ButtonLink } from "@/components/ui/button";
 import { GitHubIcon } from "@/components/ui/icons";
 import { Container, DemoCaption } from "@/components/ui/section";
 import { getStartedLink } from "@/config/navigation";
-import { releaseStatus } from "@/config/release-status";
 import { site } from "@/config/site";
+import type { CurrentRelease } from "@/lib/github";
+import { formatDate } from "@/lib/utils";
 
 const attributes = ["Open source", "Self-hosted", "Built for Docker", "Privacy-focused", "Community-driven"];
 
-export function Hero() {
-  const phase = releaseStatus.phases.find((p) => p.number === releaseStatus.currentPhase);
-
+export function Hero({ release }: { release: CurrentRelease | null }) {
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
       <div className="bloom pointer-events-none absolute inset-x-0 top-0 h-[56rem]" aria-hidden="true" />
@@ -39,9 +37,9 @@ export function Hero() {
             Get started
             <ArrowRight className="size-4 transition-transform group-hover/button:translate-x-0.5" aria-hidden="true" />
           </ButtonLink>
-          <ButtonLink href={site.github.coreRepoUrl} external variant="secondary" size="lg">
-            <GitHubIcon className="size-[1.1rem]" />
-            View on GitHub
+          <ButtonLink href={site.demo.url} external variant="secondary" size="lg">
+            Try the demo
+            <ArrowUpRight className="size-4 text-ink-3" aria-hidden="true" />
           </ButtonLink>
         </div>
 
@@ -54,12 +52,22 @@ export function Hero() {
           ))}
         </ul>
 
-        <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-ink-3">
-          In active development, Phase {releaseStatus.currentPhase} of {releaseStatus.totalPhases}
-          {phase ? ` (${phase.name.toLowerCase()})` : ""}. No release yet.{" "}
-          <Link href="#open-source" className="text-lav-bright underline">
-            See what&rsquo;s built
-          </Link>
+        <p className="mx-auto mt-6 flex max-w-xl flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm leading-relaxed text-ink-3">
+          {release && (
+            <span>
+              Version {release.version}
+              {release.date && <>, released {formatDate(release.date)}</>}
+            </span>
+          )}
+          {release && (
+            <a href={release.url} rel="noopener" className="text-lav-bright underline">
+              Release notes
+            </a>
+          )}
+          <a href={site.github.coreRepoUrl} rel="noopener" className="inline-flex items-center gap-1.5 text-lav-bright underline">
+            <GitHubIcon className="size-3.5" />
+            Source on GitHub
+          </a>
         </p>
       </Container>
 
@@ -76,7 +84,13 @@ export function Hero() {
           <AppPreviewMobile className="md:hidden" />
         </SettleIn>
         <DemoCaption className="justify-center">
-          Interface preview of the Sonara web app with illustrative artists and artwork.
+          <span>
+            An illustration of the Sonara web app, with fictional artists and artwork. The{" "}
+            <a href={site.demo.url} rel="noopener" className="text-lav-bright underline">
+              live demo
+            </a>{" "}
+            is the real thing.
+          </span>
         </DemoCaption>
       </Container>
     </section>

@@ -42,19 +42,34 @@ export interface NavLink {
   hint?: string;
 }
 
+/** The public demo server. Opens the real app; visitors get a temporary guest account. */
+export const demoLink: NavLink = {
+  label: "Demo",
+  href: site.demo.url,
+  external: true,
+  hint: "Try Sonara with a temporary guest account",
+};
+
+/** Name of the site an external link opens, for screen readers. */
+export function externalSiteName(href: string): string {
+  const host = new URL(href).hostname;
+  return host === "github.com" ? "GitHub" : host;
+}
+
 /** Primary navigation, in the spec's order, without pages that do not exist yet. */
 export const primaryNav: NavLink[] = [
   { label: "Features", href: "/features", hint: "Everything Sonara does, with status" },
   { label: "Discover", href: "/#discover", hint: "Recommendations beyond your library" },
+  demoLink,
   ...(pages.screenshots ? [{ label: "Screenshots", href: "/screenshots" }] : []),
   ...(pages.extensions ? [{ label: "Extensions", href: "/extensions" }] : []),
   pages.docs
     ? { label: "Documentation", href: "/docs" }
     : {
         label: "Documentation",
-        href: site.github.coreTree("docs"),
+        href: site.docs.url,
         external: true,
-        hint: "Install, configuration and API docs on GitHub",
+        hint: "Installation, configuration and guides on GitHub",
       },
   pages.community
     ? { label: "Community", href: "/community" }
@@ -79,19 +94,21 @@ export const footerGroups: FooterGroup[] = [
     links: [
       { label: "Features", href: "/features" },
       { label: "About", href: "/about" },
-      { label: "Roadmap", href: releaseStatus.sources.roadmap, external: true },
-      { label: "Progress tracker", href: releaseStatus.sources.progress, external: true },
+      { label: "Live demo", href: site.demo.url, external: true },
+      { label: "Releases", href: releaseStatus.sources.releases, external: true },
       { label: "Changelog", href: releaseStatus.sources.changelog, external: true },
+      { label: "Roadmap", href: releaseStatus.sources.roadmap, external: true },
     ],
   },
   {
     title: "Documentation",
     links: [
       { label: "Installation", href: releaseStatus.sources.installation, external: true },
-      { label: "Configuration", href: site.github.coreFile("docs/CONFIGURATION.md"), external: true },
-      { label: "Troubleshooting", href: site.github.coreFile("docs/TROUBLESHOOTING.md"), external: true },
+      { label: "Configuration", href: site.docs.file("CONFIGURATION.md"), external: true },
+      { label: "Backups", href: site.docs.file("BACKUPS.md"), external: true },
+      { label: "Troubleshooting", href: site.docs.file("TROUBLESHOOTING.md"), external: true },
+      { label: "Modules and themes", href: site.docs.file("MODULES.md"), external: true },
       { label: "REST API", href: site.github.coreFile("docs/API.md"), external: true },
-      { label: "Architecture", href: site.github.coreFile("ARCHITECTURE.md"), external: true },
     ],
   },
   {
@@ -107,6 +124,8 @@ export const footerGroups: FooterGroup[] = [
     title: "Open Sonara",
     links: [
       { label: "GitHub organization", href: site.github.orgUrl, external: true },
+      { label: "Registry", href: site.github.repoUrl("Sonara-Registry"), external: true },
+      { label: "NAS templates", href: releaseStatus.sources.nas, external: true },
       { label: "Website source", href: site.github.websiteRepoUrl, external: true },
       { label: "License (AGPL-3.0)", href: site.github.coreFile("LICENSE"), external: true },
     ],

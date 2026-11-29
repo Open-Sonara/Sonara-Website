@@ -25,7 +25,7 @@ const principles = [
   { name: "Open-source development", text: "Licensed so anyone can read, change and share it." },
   { name: "Community participation", text: "Decisions and work happen where anyone can join in." },
   { name: "Interoperability", text: "Standard formats in and out: M3U, CSV, JSON, your own files." },
-  { name: "Extensibility", text: "Designed for providers and modules other people build." },
+  { name: "Extensibility", text: "Modules, themes and templates that anyone can build and share through the registry." },
   { name: "Accessibility", text: "Aiming for WCAG 2.2 AA in the app and on this site." },
 ];
 
@@ -102,7 +102,7 @@ export default async function AboutPage() {
         <div className="max-w-3xl">
           <h2 className="text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">Who builds it</h2>
           <p className="mt-4 text-lg leading-relaxed text-ink-2">
-            Sonara is early and small.
+            Sonara reached 1.0 in November 2026, and the project is still small.
             {project.contributors !== null &&
               ` The core repository has ${project.contributors} ${project.contributors === 1 ? "contributor" : "contributors"} so far.`}{" "}
             Everyone is welcome: bug reports, documentation, NAS templates, translations, accessibility testing and code all help.

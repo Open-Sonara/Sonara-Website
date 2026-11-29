@@ -1,19 +1,19 @@
-import { Bell, Database, Download, Palette, Radar, ScanLine } from "lucide-react";
+import { Code2, LayoutTemplate, Music2, Palette, PanelsTopLeft, ScanLine } from "lucide-react";
 
 const kinds = [
-  { icon: Database, name: "Metadata providers", line: "More sources for credits, tags and artwork." },
-  { icon: Download, name: "Acquisition providers", line: "Sources you are authorized to use." },
-  { icon: Radar, name: "Discovery", line: "New ways to find music outside your library." },
-  { icon: ScanLine, name: "Audio recognition", line: "Alternative fingerprint and recognition services." },
-  { icon: Bell, name: "Notifications", line: "Tell other tools when your library changes." },
-  { icon: Palette, name: "Themes", line: "Change how Sonara looks." },
+  { icon: Music2, name: "Music services", line: "More places to import from and discover in." },
+  { icon: ScanLine, name: "Recognition", line: "Other ways to identify a recording." },
+  { icon: PanelsTopLeft, name: "Pages and panels", line: "New pages, Home sections and slots across the app." },
+  { icon: Code2, name: "Custom components", line: "Seek bars, visualizers and backgrounds, run in a sandbox." },
+  { icon: Palette, name: "Themes", line: "Colors, fonts, backgrounds and a style for every part." },
+  { icon: LayoutTemplate, name: "Templates", line: "Layouts, smart playlist rules and folder naming to reuse." },
 ];
 
-/** The kinds of modules the planned system is meant to support. No fictional modules. */
+/** What modules, themes and templates can add, and the official ones that exist. No fictional modules. */
 export function ExtensionsDemo() {
   return (
-    <div className="rounded-[var(--radius-panel)] border border-dashed border-line-strong bg-ground-2/60 p-4 sm:p-6">
-      <p className="text-sm text-ink-2">Module categories the extension system is being designed around</p>
+    <div className="rounded-[var(--radius-panel)] border border-line-strong bg-ground-2/60 p-4 sm:p-6">
+      <p className="text-sm text-ink-2">What the Sonara registry can add</p>
       <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
         {kinds.map((k) => (
           <li key={k.name} className="flex items-start gap-3 rounded-xl border border-line bg-ground p-3">
@@ -27,6 +27,12 @@ export function ExtensionsDemo() {
           </li>
         ))}
       </ul>
+      <dl className="mt-4 grid gap-2 border-t border-line pt-4 text-[0.8125rem] sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-x-4">
+        <dt className="text-ink-3">Official modules</dt>
+        <dd className="text-ink-2">Shazam recognition, Spectrum visualizer, Listening Journal</dd>
+        <dt className="text-ink-3">Official themes</dt>
+        <dd className="text-ink-2">Midnight, Paper, Nocturne, Ultraviolet</dd>
+      </dl>
     </div>
   );
 }

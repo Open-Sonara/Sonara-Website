@@ -20,14 +20,20 @@ export function CopyCommand({ command, className }: { command: string; className
   }
 
   return (
-    <div className={cn("relative rounded-[var(--radius-card)] border border-line bg-ground", className)}>
-      <pre className="overflow-x-auto p-4 pr-14 text-[0.8125rem] leading-relaxed text-ink">
+    <div className={cn("flex items-start rounded-[var(--radius-card)] border border-line bg-ground", className)}>
+      {/* Focusable so long commands can be scrolled with the keyboard. */}
+      <pre
+        role="region"
+        aria-label="Command"
+        tabIndex={0}
+        className="min-w-0 flex-1 overflow-x-auto rounded-[var(--radius-card)] p-4 pr-3 text-[0.8125rem] leading-relaxed text-ink"
+      >
         <code>{command}</code>
       </pre>
       <button
         type="button"
         onClick={copy}
-        className="absolute top-2.5 right-2.5 inline-flex size-9 items-center justify-center rounded-lg border border-line text-ink-2 hover:text-ink"
+        className="m-2.5 ml-0 inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-line text-ink-2 hover:text-ink"
       >
         {copied ? <Check className="size-4 text-lav-bright" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
         <span className="sr-only">{copied ? "Copied" : "Copy command"}</span>

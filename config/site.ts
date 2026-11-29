@@ -6,6 +6,7 @@
 const githubOrg = "Open-Sonara";
 const coreRepo = `${githubOrg}/Sonara`;
 const websiteRepo = `${githubOrg}/Sonara-Website`;
+const docsRepo = `${githubOrg}/Sonara-Docs`;
 
 export const site = {
   name: "Sonara",
@@ -20,6 +21,19 @@ export const site = {
   /** Planned long-term documentation host. Not live yet. */
   docsDomain: "docs.opensonara.com",
   locale: "en",
+
+  /** Public Sonara server in demo mode: visitors get a temporary guest account. */
+  demo: {
+    url: "https://demo.opensonara.com",
+    host: "demo.opensonara.com",
+  },
+
+  /** The guides live in their own repository. */
+  docs: {
+    repo: docsRepo,
+    url: `https://github.com/${docsRepo}`,
+    file: (path: string) => `https://github.com/${docsRepo}/blob/main/${path}`,
+  },
 
   seo: {
     title: "Sonara — Open-Source, Self-Hosted Music Streaming",
@@ -51,6 +65,9 @@ export const site = {
     /** Build a link to a file on the core repository's default branch. */
     coreFile: (path: string) => `https://github.com/${coreRepo}/blob/main/${path}`,
     coreTree: (path: string) => `https://github.com/${coreRepo}/tree/main/${path}`,
+    releases: `https://github.com/${coreRepo}/releases`,
+    release: (version: string) => `https://github.com/${coreRepo}/releases/tag/v${version}`,
+    repoUrl: (name: string) => `https://github.com/${githubOrg}/${name}`,
   },
 
   license: {
